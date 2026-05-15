@@ -152,7 +152,7 @@ container-linux:
 		--pull \
 		--output=type=$(OUTPUT_TYPE) \
 		--tag $(CSI_IMAGE_TAG)-linux-$(ARCH) \
-		--file ./pkg/azurediskplugin/Dockerfile \
+		--file Dockerfile.openshift.rhel7 \
 		--platform="linux/$(ARCH)" \
 		--build-arg ARCH=${ARCH} \
 		--build-arg PLUGIN_NAME=${PLUGIN_NAME} \
