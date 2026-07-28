@@ -150,6 +150,9 @@ container: azuredisk
 container-linux:
 	docker buildx build . \
 		--pull \
+		--secret id=rhel_cert,src=/etc/pki/entitlement/5784159856005407836.pem \
+		--secret id=rhel_key,src=/etc/pki/entitlement/5784159856005407836-key.pem \
+		--secret id=rhel_ca,src=/etc/rhsm/ca/redhat-uep.pem \
 		--output=type=$(OUTPUT_TYPE) \
 		--tag $(CSI_IMAGE_TAG)-linux-$(ARCH) \
 		--file Dockerfile.openshift.rhel7 \
